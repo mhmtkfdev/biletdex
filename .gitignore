@@ -1,0 +1,34 @@
+# Python ve Sanal Ortam
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+
+# Veritabanı Dosyaları (O10: *.db depoda yer almamalı)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Ortam Değişkenleri ve Gizli Anahtarlar (O10: sadece .env.example depoya girer)
+.env
+.env.*
+!.env.example
+
+# Node.js ve Vite (İstemci)
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+
+# İşletim Sistemi ve Editör Dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
