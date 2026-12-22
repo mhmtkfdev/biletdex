@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from app import modeller
 from app.veritabani import Base, engine
+from app.yonlendiriciler import auth
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -28,3 +29,5 @@ app.add_middleware(
 @app.get("/saglik", tags=["sistem"])
 def saglik_kontrolü() -> dict[str, str]:
     return {"durum": "calisiyor"}
+
+app.include_router(auth.router)
