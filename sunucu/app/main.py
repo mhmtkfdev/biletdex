@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from app import modeller
 from app.veritabani import Base, engine
-from app.yonlendiriciler import auth, tanimlar
+from app.yonlendiriciler import auth, tanimlar, etkinlikler
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -33,3 +33,5 @@ def saglik_kontrolü() -> dict[str, str]:
 app.include_router(auth.router)
 
 app.include_router(tanimlar.router)
+
+app.include_router(etkinlikler.router)
