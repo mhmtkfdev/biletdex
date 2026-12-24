@@ -1,9 +1,32 @@
+import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { useAuth } from "../baglam/authBaglam";
+
+type Tema = "acik" | "koyu";
+
+function baslangicTemasiAl(): Tema {
+  const kayitli = localStorage.getItem("biletdex_tema");
+  if (kayitli === "acik" || kayitli === "koyu") {
+    return kayitli;
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "koyu"
+    : "acik";
+}
 
 export function Yerlesim() {
   const { kullanici, oturumKapat } = useAuth();
   const yonlendir = useNavigate();
+  const [tema, setTema] = useState<Tema>(baslangicTemasiAl);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-tema", tema);
+    localStorage.setItem("biletdex_tema", tema);
+  }, [tema]);
+
+  function temaDegistir() {
+    setTema((onceki) => (onceki === "acik" ? "koyu" : "acik"));
+  }
 
   function cikisIsle() {
     oturumKapat();
@@ -32,6 +55,16 @@ export function Yerlesim() {
           </nav>
 
           <div className="kullanici-alani">
+            <button
+              type="button"
+              onClick={temaDegistir}
+              className="dugme dugme-ikincil dugme-kucuk"
+              aria-label={tema === "acik" ? "Karanlık temaya geç" : "Açık temaya geç"}
+              title={tema === "acik" ? "Karanlık temaya geç" : "Açık temaya geç"}
+            >
+              {tema === "acik" ? "🌙 Koyu" : "☀️ Açık"}
+            </button>
+
             {kullanici ? (
               <>
                 <span className="kullanici-etiket">

@@ -751,3 +751,80 @@ textarea {
     flex-direction: column;
   }
 }
+
+/* --- Karanlık Tema (Dark Mode) --- */
+:root[data-tema="koyu"] {
+  color-scheme: dark;
+  --zemin-sayfa: #0b1120;
+  --zemin-kart: #131c31;
+  --murekkep: #f1f5f9;
+  --murekkep-soluk: #94a3b8;
+  --vurgu: #60a5fa;
+  --vurgu-koyu: #3b82f6;
+  --vurgu-acik: rgba(59, 130, 246, 0.16);
+  --uygun-yesil: #34d399;
+  --uygun-zemin: rgba(16, 185, 129, 0.14);
+  --tehlike: #f87171;
+  --tehlike-zemin: rgba(239, 68, 68, 0.14);
+  --cizgi: #1e293b;
+  --cizgi-koyu: #334155;
+}
+
+:root[data-tema="koyu"] .dugme-birincil {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+:root[data-tema="koyu"] .dugme-birincil:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+:root[data-tema="koyu"] input[type="text"],
+:root[data-tema="koyu"] input[type="email"],
+:root[data-tema="koyu"] input[type="password"],
+:root[data-tema="koyu"] input[type="search"],
+:root[data-tema="koyu"] input[type="number"],
+:root[data-tema="koyu"] input[type="url"],
+:root[data-tema="koyu"] input[type="datetime-local"],
+:root[data-tema="koyu"] select,
+:root[data-tema="koyu"] textarea {
+  background: #0f172a;
+  border-color: var(--cizgi-koyu);
+  color: var(--murekkep);
+}
+
+:root[data-tema="koyu"] .etiket-kategori {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+:root[data-tema="koyu"] .en-uygun-rozet,
+:root[data-tema="koyu"] .stok-var {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+:root[data-tema="koyu"] .rol-yonetici,
+:root[data-tema="koyu"] .dugme-favori-aktif {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+:root[data-tema="koyu"] .dugme-tehlike,
+:root[data-tema="koyu"] .durum-hata,
+:root[data-tema="koyu"] .bildirim-hata {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+:root[data-tema="koyu"] .bildirim-bilgi {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+:root[data-tema="koyu"] .kategori-cips {
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+:root[data-tema="koyu"] .cips-sil:hover {
+  background: rgba(96, 165, 250, 0.25);
+}

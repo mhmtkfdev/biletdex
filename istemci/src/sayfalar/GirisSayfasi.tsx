@@ -30,12 +30,6 @@ export function GirisSayfasi() {
     }
   }
 
-  function demoHesapDoldur(demoEposta: string, demoSifre: string) {
-    setEposta(demoEposta);
-    setSifre(demoSifre);
-    setHata(null);
-  }
-
   return (
     <section className="kimlik-kapsayici">
       <div className="kimlik-karti">
@@ -82,28 +76,6 @@ export function GirisSayfasi() {
             {gonderiliyor ? "Giriş yapılıyor..." : "Giriş Yap"}
           </button>
         </form>
-
-        <div className="demo-kutusu">
-          <span>Hızlı Demo Hesapları:</span>
-          <div className="demo-dugmeler">
-            <button
-              type="button"
-              className="dugme dugme-ikincil dugme-kucuk"
-              onClick={() => demoHesapDoldur("uye@biletdex.com", "Uye123!")}
-            >
-              Üye Doldur
-            </button>
-            <button
-              type="button"
-              className="dugme dugme-ikincil dugme-kucuk"
-              onClick={() =>
-                demoHesapDoldur("yonetici@biletdex.com", "Yonetici123!")
-              }
-            >
-              Yönetici Doldur
-            </button>
-          </div>
-        </div>
 
         <p className="kimlik-alt-baglanti">
           Henüz hesabınız yok mu? <Link to="/kayit">Hemen Üye Olun</Link>
