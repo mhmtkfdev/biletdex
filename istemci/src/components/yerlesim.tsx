@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { kategorileriGetir } from "../api/istemci";
 import { useAuth } from "../baglam/authBaglam";
+import type { Kategori } from "../tipler";
 
 type Tema = "acik" | "koyu";
 
@@ -17,12 +19,25 @@ function baslangicTemasiAl(): Tema {
 export function Yerlesim() {
   const { kullanici, oturumKapat } = useAuth();
   const yonlendir = useNavigate();
+  const konum = useLocation();
   const [tema, setTema] = useState<Tema>(baslangicTemasiAl);
+  const [kategoriler, setKategoriler] = useState<Kategori[]>([]);
+
+  const aktifKategoriId =
+    konum.pathname === "/"
+      ? new URLSearchParams(konum.search).get("kategori")
+      : null;
 
   useEffect(() => {
     document.documentElement.setAttribute("data-tema", tema);
     localStorage.setItem("biletdex_tema", tema);
   }, [tema]);
+
+  useEffect(() => {
+    kategorileriGetir()
+      .then((liste) => setKategoriler(liste))
+      .catch(() => setKategoriler([]));
+  }, []);
 
   function temaDegistir() {
     setTema((onceki) => (onceki === "acik" ? "koyu" : "acik"));
@@ -45,9 +60,27 @@ export function Yerlesim() {
           </Link>
 
           <nav className="ana-menu" aria-label="Ana menü">
-            <NavLink to="/" end>
+            <Link
+              to="/"
+              className={
+                konum.pathname === "/" && !aktifKategoriId ? "active" : undefined
+              }
+            >
               Etkinlikler
-            </NavLink>
+            </Link>
+
+            {kategoriler.map((kat) => (
+              <Link
+                key={kat.id}
+                to={`/?kategori=${kat.id}`}
+                className={
+                  aktifKategoriId === String(kat.id) ? "active" : undefined
+                }
+              >
+                {kat.ad}
+              </Link>
+            ))}
+
             {kullanici && <NavLink to="/favorilerim">Favorilerim</NavLink>}
             {kullanici?.rol === "yonetici" && (
               <NavLink to="/yonetim">Yönetim Paneli</NavLink>

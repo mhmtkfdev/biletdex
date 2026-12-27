@@ -121,15 +121,6 @@ export function AnaSayfa() {
 
   return (
     <div className="sayfa-yigin">
-      <section className="vitrin-baslik">
-        <div>
-          <h1>Etkinlik Biletlerini Tek Ekranda Karşılaştır</h1>
-          <p>
-            Şehrinizdeki konser, tiyatro, stand-up ve festivallerin Biletix, Passo,
-            Bubilet ve Biletinial fiyatlarını en ucuzdan pahalıya sıralayın.
-          </p>
-        </div>
-      </section>
 
       <section className="filtre-paneli" aria-label="Etkinlik filtreleri">
         <form onSubmit={aramaGonder} className="arama-satiri">
