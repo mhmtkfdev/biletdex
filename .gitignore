@@ -32,3 +32,10 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Firebase Önbellek ve Log Dosyaları
+.firebase/
+firebase-debug.log*
+
+# Yerel Graphify Bilgi Grafiği Çıktıları ve Önbelleği
+graphify-out/
