@@ -1,5 +1,5 @@
 from collections.abc import Generator
-from sqlalchemy import create_engine, event, FallbackAsyncAdaptedQueuePool
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.ayarlar import ayarlar
